@@ -1,0 +1,98 @@
+{
+  "project_name": "Personal Nutrition & Macro Tracker",
+  "theme": {
+    "archetype": "1 (Organic & Earthy)",
+    "mode": "Light (Default) with Dark Mode support",
+    "rationale": "Patients/Users need warmth, calm, trust. Avoid fintech-bro dark mode. Soft shadows and rounded corners make tracking feel less like an obligation and more like a healthy habit. The dashboard prioritizes 'Calm UI' principles, ensuring clear visual hierarchy without data-overload anxiety."
+  },
+  "typography": {
+    "heading_font": "Manrope",
+    "body_font": "Figtree",
+    "rationale": "Manrope provides clean, geometric but approachable headings. Figtree is an excellent, highly legible body font for dense data tables and charts without feeling like a sterile tech product.",
+    "hierarchy": {
+      "h1": "text-4xl tracking-tight font-bold",
+      "h2": "text-2xl tracking-tight font-semibold",
+      "h3": "text-xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small_label": "text-xs uppercase tracking-[0.1em] font-medium text-muted-foreground"
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#F9F9F8",
+      "foreground": "#111812",
+      "card": "#FFFFFF",
+      "card_foreground": "#111812",
+      "primary": "#2C5E43",
+      "primary_foreground": "#FFFFFF",
+      "muted": "#EDEEEB",
+      "muted_foreground": "#6B7265",
+      "border": "#E2E4DE",
+      "ring": "#2C5E43",
+      "accent": "#E4EDE6",
+      "destructive": "#D95D39"
+    },
+    "dark": {
+      "background": "#0F1411",
+      "foreground": "#F2F4F0",
+      "card": "#171E19",
+      "card_foreground": "#F2F4F0",
+      "primary": "#4ADE80",
+      "primary_foreground": "#051A0B",
+      "muted": "#232D26",
+      "muted_foreground": "#A3ACA6",
+      "border": "#28342B",
+      "ring": "#4ADE80",
+      "accent": "#1C2A21",
+      "destructive": "#F87171"
+    },
+    "charts": {
+      "protein": "#D95D39",
+      "carbs": "#E7C665",
+      "fat": "#7A8B5D",
+      "calories_in": "#2C5E43",
+      "calories_out": "#8AB4F8",
+      "water": "#60A5FA",
+      "weight": "#9CA3AF"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The Control Room Grid for dashboards, adjusted for breathing room.",
+    "container_padding": "Generous internal padding (p-6 or p-8) in cards to avoid text collision and ensure the 'Calm UI' principle.",
+    "border_radius": "rounded-2xl for main cards, rounded-full for primary buttons and pills to feel organic and tactile.",
+    "shadows": "shadow-sm with a very subtle green/amber tint in the shadow (e.g., shadow-[0_2px_12px_rgba(44,94,67,0.04)]) in light mode.",
+    "navigation": "Left sidebar structure. Fixed w-64 on desktop, hidden behind a hamburger menu or replaced by a bottom tab bar on mobile."
+  },
+  "components": {
+    "cards": "Flat backgrounds, 1px subtle border (border-border), minimal shadow. Must include generous padding.",
+    "buttons": "Primary actions use the primary green. Pill-shaped (rounded-full) for a softer touch.",
+    "progress_bars": "Animated using framer-motion or CSS transitions. Use the chart palette (protein/carbs/fat) for macro colors.",
+    "data_inputs": "Shadcn UI elements heavily customized for softer aesthetics. Flat inputs with subtle focus rings.",
+    "tables_and_lists": "Row hover states should use the 'accent' color. Remove vertical borders entirely.",
+    "charts": "Recharts configuration: Remove grid lines entirely or make them extremely faint (stroke-opacity 0.1). Hide axis lines, use clean tooltip cards with rounded corners.",
+    "data_testid_rule": "ALL interactive and key informational elements MUST include a `data-testid` attribute (kebab-case, role-based). Example: `data-testid=\"log-food-button\"`"
+  },
+  "pages": {
+    "dashboard": "Top row: 4 Macro cards (Calories, Protein, Carbs, Fat) with circular or linear progress rings. Middle row: Daily Calories (Bar chart) and Weekly Weight (Line chart). Bottom row: Micronutrient progress list.",
+    "food_log": "Timeline-style grouped by meal (Breakfast, Lunch, Dinner, Snack, Pre/Post Workout). Quick 'add' button under each. Highlight reusable meals visually.",
+    "foods_database": "Clean search interface with tabs for 'Recent' and 'Favorites'. Modal for adding food includes the multiplication-based serving picker.",
+    "meals": "Grid of saved meal templates (e.g., 'Post Workout Shake') with a prominent 'Log Now' quick action.",
+    "weight_tracker": "Large Recharts line chart showing weight over time, supplemented with a BMI context card below it.",
+    "goals": "Forms to calculate maintenance/target calories and macros. Use soft informative callouts for advice.",
+    "settings": "Toggle for units (metric/imperial), dark mode, data export/import (JSON). Keep fields strictly left-aligned."
+  },
+  "icons": "lucide-react",
+  "media": {
+    "food_placeholder": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxoZWFsdGh5JTIwbWVhbCUyMHByZXBhcmF0aW9ufGVufDB8fHx8MTc4MzIyMjQxMHww&ixlib=rb-4.1.0&q=85",
+    "texture_background": "https://images.unsplash.com/photo-1629197520635-16570fbd0bb3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGdyZWVuJTIwb3JnYW5pYyUyMHRleHR1cmV8ZW58MHx8fHwxNzgzMjIyNDEwfDA&ixlib=rb-4.1.0&q=85",
+    "usage_instructions": "Main agent should use these images for empty states, placeholders for user custom meals, or subtle background headers to prevent visual emptiness."
+  },
+  "instructions_to_main_agent": [
+    "Build with React + Tailwind + Vite (Standard SPA).",
+    "Install lucide-react, recharts, and framer-motion.",
+    "Configure Tailwind and Shadcn global CSS variables with the exact hex color tokens provided in the 'colors' section.",
+    "Implement Shadcn UI primitives but override default harsh borders and tight paddings to match these soft, organic styles.",
+    "Follow the 'one insight per scroll' & 'calm UI' principles - avoid cluttered data displays.",
+    "Apply `data-testid` to all interactive elements for robust automated testing."
+  ]
+}
